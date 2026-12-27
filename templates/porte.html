@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ip}}</title>
+    <meta http-equiv="refresh" content="60">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div>
+        <h1>{{ip}}</h1>
+        {% if(lista_porte_aperte) %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Porta</th>
+                        <th>Tipologia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for porta in lista_porte_aperte %}
+                        <tr>
+                            <td>{{porta[0]}}</td>
+                            <td>{{porta[1]}}</td>
+                        </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        {% else %}
+            <p>Nessuna porta aperta</p>
+        {% endif %}
+    </div>
+</body>
+</html>

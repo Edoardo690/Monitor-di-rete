@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <meta http-equiv="refresh" content="60">
+    <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+    <div>
+        <h1>Dashboard di rete</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>IP</th>
+                    <th>Mac</th>
+                    <th>Produttore</th>
+                    <th>Prima visita</th>
+                    <th>Ultima visita</th>
+                    <th>Stato</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dispositivo in dispositivi %}
+                    <tr>
+                        <td><a href="/nome/{{dispositivo[2]}}">{{dispositivo[0] or "Sconosciuto"}}</a></td>
+                        <td><a href="/porte/{{dispositivo[1]}}">{{dispositivo[1]}}</a></td>
+                        <td>{{dispositivo[2]}}</td>
+                        <td>{{produttoreDispositivo[dispositivo[2]]}}</td>
+                        <td>{{dispositivo[3]}}</td>
+                        <td>{{dispositivo[4]}}</td>
+                        {% if dispositivo[4] < limit %}
+                            <td class="offline">Offline</td>
+                        {%else%}
+                            <td class="online">Online</td>
+                        {%endif%}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

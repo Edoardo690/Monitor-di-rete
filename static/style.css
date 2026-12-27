@@ -1,0 +1,165 @@
+/* Pagina */
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: #f3f5f8;
+    color: #1f2933;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Riquadro centrale che contiene titolo e tabella */
+body > div {
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+/* Dashboard a tutto schermo: vale solo dove la tabella ha almeno 4 colonne,
+   quindi la pagina delle porte resta stretta */
+body > div:has(th:nth-child(4)) {
+    max-width: none;
+}
+
+/* Colonna Produttore: i nomi lunghi vanno a capo */
+td:nth-child(4) {
+    min-width: 160px;
+    white-space: normal;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
+}
+
+/* Tabella */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    padding: 12px 16px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #e1e6ec;
+}
+
+th {
+    background-color: #243b53;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Riga sotto il mouse */
+tbody tr:hover {
+    background-color: #eef3f8;
+}
+
+/* Stato del dispositivo: classi da mettere sulle celle */
+.online,
+.offline {
+    font-weight: 600;
+}
+
+.online {
+    color: #18794e;
+}
+
+.offline {
+    color: #c62828;
+}
+
+/* Pallino colorato prima della scritta */
+.online::before,
+.offline::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+
+/* Link nelle tabelle: nome e IP */
+a {
+    color: #1f5f99;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+td:first-child a {
+    font-weight: 600;
+}
+
+/* Tabella come un riquadro con angoli arrotondati */
+table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Riquadro del form per cambiare nome */
+form {
+    max-width: 420px;
+    margin: 48px auto 0;
+    padding: 28px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #e1e6ec;
+    border-radius: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* Casella di testo e pulsante */
+input,
+button {
+    width: 100%;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+input {
+    margin-bottom: 14px;
+    border: 1px solid #8694a5;
+    background-color: #ffffff;
+    color: #1f2933;
+}
+
+button {
+    border: none;
+    background-color: #243b53;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #35557a;
+}
+
+/* Contorno visibile quando ci si sposta con la tastiera */
+a:focus-visible,
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #7fb2e5;
+    outline-offset: 2px;
+}
