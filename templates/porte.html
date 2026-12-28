@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ip}}</title>
     <meta http-equiv="refresh" content="60">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <div>
+        <a class="indietro" href="/">&larr; Torna alla dashboard</a>
         <h1>{{ip}}</h1>
         {% if(lista_porte_aperte) %}
             <table>

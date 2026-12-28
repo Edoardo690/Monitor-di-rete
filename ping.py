@@ -1,9 +1,9 @@
 import subprocess
 
 def ping(ip: str)-> bool:
-    commandPing = ['ping', '/n','1', '/w', '500', ip]
+    commandPing = ['ping', '-c','1', '-W', '0.5', ip]
     pingRun = subprocess.run(commandPing, capture_output=True, text=True)
     text  = pingRun.stdout
-    if("TTL" in text):
+    if("ttl=" in text):
         return True
     return False

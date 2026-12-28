@@ -156,10 +156,136 @@ button:hover {
     background-color: #35557a;
 }
 
+/* Pulsante per tornare alla dashboard */
+.indietro {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 20px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #8694a5;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.indietro:hover {
+    background-color: #eef3f8;
+    text-decoration: none;
+}
+
 /* Contorno visibile quando ci si sposta con la tastiera */
 a:focus-visible,
 input:focus-visible,
 button:focus-visible {
     outline: 3px solid #7fb2e5;
     outline-offset: 2px;
+}
+
+/* ---------- Telefono ----------
+   Queste regole valgono solo se la finestra e' larga al massimo 940px.
+   Sul computer a finestra intera non cambia niente. */
+@media (max-width: 940px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    form {
+        margin-top: 12px;
+        padding: 20px;
+    }
+
+    /* Ogni dispositivo diventa una scheda. Se c'e' spazio
+       (telefono in orizzontale) le schede si affiancano */
+    .dispositivi,
+    .dispositivi tbody {
+        display: block;
+        background-color: transparent;
+        border-radius: 0;
+        overflow: visible;
+    }
+
+    .dispositivi tbody {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+        gap: 12px;
+    }
+
+    /* Le intestazioni non servono: ogni riga ha la sua etichetta */
+    .dispositivi thead {
+        display: none;
+    }
+
+    .dispositivi tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-content: start;
+        padding: 6px 16px 10px;
+        background-color: #ffffff;
+        border: 1px solid #e1e6ec;
+        border-radius: 10px;
+    }
+
+    .dispositivi tbody tr:hover {
+        background-color: #ffffff;
+    }
+
+    /* Una riga della scheda: etichetta a sinistra, valore a destra */
+    .dispositivi td {
+        display: flex;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        padding: 6px 0;
+        border-bottom: none;
+        text-align: right;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .dispositivi td[data-label]::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        color: #52606d;
+        font-size: 14px;
+    }
+
+    /* In cima alla scheda: nome a sinistra, stato a destra */
+    .dispositivi td:first-child {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 18px;
+        text-align: left;
+    }
+
+    .dispositivi td:last-child {
+        grid-column: 2;
+        grid-row: 1;
+        justify-content: flex-end;
+        gap: 0;
+        padding-left: 12px;
+    }
+
+    /* Link piu' alti, comodi da toccare con il dito */
+    .dispositivi a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    .dispositivi td:first-child a {
+        flex: 1;
+    }
+
+    .dispositivi td:nth-child(2) a {
+        min-width: 120px;
+        justify-content: flex-end;
+    }
 }

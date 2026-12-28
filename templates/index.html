@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard</title>
     <meta http-equiv="refresh" content="60">
     <link rel="stylesheet" href="static/style.css">
@@ -8,7 +9,7 @@
 <body>
     <div>
         <h1>Dashboard di rete</h1>
-        <table>
+        <table class="dispositivi">
             <thead>
                 <tr>
                     <th>Nome</th>
@@ -24,11 +25,11 @@
                 {% for dispositivo in dispositivi %}
                     <tr>
                         <td><a href="/nome/{{dispositivo[2]}}">{{dispositivo[0] or "Sconosciuto"}}</a></td>
-                        <td><a href="/porte/{{dispositivo[1]}}">{{dispositivo[1]}}</a></td>
-                        <td>{{dispositivo[2]}}</td>
-                        <td>{{produttoreDispositivo[dispositivo[2]]}}</td>
-                        <td>{{dispositivo[3]}}</td>
-                        <td>{{dispositivo[4]}}</td>
+                        <td data-label="IP"><a href="/porte/{{dispositivo[1]}}">{{dispositivo[1]}}</a></td>
+                        <td data-label="Mac">{{dispositivo[2]}}</td>
+                        <td data-label="Produttore">{{produttoreDispositivo[dispositivo[2]]}}</td>
+                        <td data-label="Prima visita">{{dispositivo[3]}}</td>
+                        <td data-label="Ultima visita">{{dispositivo[4]}}</td>
                         {% if dispositivo[4] < limit %}
                             <td class="offline">Offline</td>
                         {%else%}
