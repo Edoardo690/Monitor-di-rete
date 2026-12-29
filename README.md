@@ -4,25 +4,47 @@ Un programma in Python che controlla quali dispositivi sono collegati alla rete 
 
 ## Cosa fa
 
-- Cerca i dispositivi accesi nella rete ogni 60 secondi circa.
+- Cerca i dispositivi accesi nella rete, con una pausa di 60 secondi tra un controllo e l'altro.
 - Trova il MAC address, il nome e il produttore di ogni dispositivo.
 - Ricorda la prima e l'ultima volta che ogni dispositivo è stato visto.
-- Manda una notifica di Windows quando un dispositivo è nuovo, sparisce o torna.
-- Mostra i dispositivi in una dashboard, dove si può scegliere un nome per ognuno e controllare alcune porte aperte.
+- Scrive un avviso nel terminale quando un dispositivo è nuovo, sparisce (non risponde da più di 5 minuti) o torna.
+- Mostra i dispositivi in una dashboard che si adatta anche agli schermi piccoli.
+
+Dalla dashboard si può:
+
+- vedere se un dispositivo è online o offline;
+- cliccare sul nome per sceglierne uno più chiaro, usato poi anche negli avvisi;
+- cliccare sull'indirizzo IP per controllare 8 porte comuni (SSH, DNS, HTTP, HTTPS, cartelle di Windows, telecamere, web alternativo, stampanti).
 
 ## Cosa serve
 
-- Windows
+- Linux, con i comandi `ping` e `ip`
 - Python 3.10 o più recente
-- Le librerie Flask e Windows-Toasts:
+- La libreria Flask
+
+Il programma usa comandi di Linux, quindi così com'è non funziona su Windows. La versione per Windows, con le notifiche sul desktop, è nel primo commit del repository.
+
+## Installazione
+
+Su Ubuntu e Debian le librerie si installano in un ambiente virtuale, cioè una cartella separata dal Python di sistema. Se il comando `venv` non funziona, prima va installato il pacchetto `python3-venv`.
 
 ```
-pip install flask windows-toasts
+git clone https://github.com/Edoardo690/Monitor-di-rete.git
+cd Monitor-di-rete
+python3 -m venv ~/.venvs/monitor-rete
+source ~/.venvs/monitor-rete/bin/activate
+pip install flask
 ```
+
+La scansione usa gli indirizzi `192.168.1.x`. Se la rete usa altri indirizzi, vanno cambiati in `scansione.py`.
 
 ## Come si usa
 
-Il monitor e la dashboard sono due programmi separati. Vanno avviati in due terminali, dalla cartella del progetto.
+Il monitor e la dashboard sono due programmi separati. Vanno avviati in due terminali, dalla cartella del progetto. In ogni terminale va prima attivato l'ambiente virtuale:
+
+```
+source ~/.venvs/monitor-rete/bin/activate
+```
 
 Monitor:
 
@@ -36,9 +58,15 @@ Dashboard:
 flask --app dashboard run
 ```
 
-Poi si apre http://127.0.0.1:5000 nel browser.
+Poi si apre http://127.0.0.1:5000 nel browser dello stesso computer. Per fermare un programma si preme `Ctrl+C`.
 
-La scansione usa gli indirizzi `192.168.1.x`. Se la rete usa altri indirizzi, vanno cambiati in `scansione.py`.
+## Limiti attuali
+
+- Avviata così, la dashboard si apre solo dal computer su cui gira, non dal telefono o da altri dispositivi.
+- La dashboard non ha una password.
+- Gli avvisi si leggono solo nel terminale del monitor.
+- Il computer su cui gira il monitor non compare nell'elenco.
+- Molti telefoni usano un MAC casuale: in quel caso il produttore non si può trovare e la dashboard mostra "Mac casuale".
 
 ## I file
 
@@ -46,14 +74,16 @@ La scansione usa gli indirizzi `192.168.1.x`. Se la rete usa altri indirizzi, va
 |---|---|
 | `main.py` | Ripete il controllo della rete e manda gli avvisi |
 | `ping.py` | Controlla se un indirizzo IP risponde |
-| `scansione.py` | Prova tutti gli indirizzi della rete |
+| `scansione.py` | Prova tutti i 254 indirizzi della rete |
 | `identita.py` | Trova MAC address e nome |
 | `produttore.py` | Trova il produttore partendo dal MAC |
 | `produttori.txt` | Elenco dei produttori, preso dal progetto Nmap |
 | `database.py` | Salva e legge i dispositivi con SQLite |
-| `notifiche.py` | Mostra le notifiche di Windows |
+| `notifiche.py` | Scrive gli avvisi nel terminale |
 | `porte.py` | Controlla le porte aperte di un dispositivo |
 | `dashboard.py` | Pagine web fatte con Flask |
+| `templates/` | Le pagine HTML della dashboard |
+| `static/` | Lo stile (CSS) della dashboard |
 
 ## Privacy
 
