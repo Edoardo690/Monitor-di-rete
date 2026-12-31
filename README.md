@@ -60,10 +60,23 @@ flask --app dashboard run
 
 Poi si apre http://127.0.0.1:5000 nel browser dello stesso computer. Per fermare un programma si preme `Ctrl+C`.
 
+## Su un server, con accesso dal telefono
+
+Il progetto gira su un server Ubuntu di casa: monitor e dashboard partono da soli e la dashboard si apre anche dal telefono. La configurazione del server non fa parte di questo repository, che contiene solo il programma.
+
+Con il comando qui sopra la dashboard risponde solo al computer su cui gira. Per aprirla dagli altri dispositivi della rete di casa si avvia così:
+
+```
+flask --app dashboard run --host 0.0.0.0
+```
+
+Poi dal telefono, collegato alla stessa rete, si apre `http://` seguito dall'indirizzo IP del server e da `:5000`.
+
+Il codice in questo repository non chiede una password: avviata così, chiunque sia nella stessa rete può vedere i dispositivi e cambiarne i nomi. La dashboard non va resa raggiungibile da internet.
+
 ## Limiti attuali
 
-- Avviata così, la dashboard si apre solo dal computer su cui gira, non dal telefono o da altri dispositivi.
-- La dashboard non ha una password.
+- Il codice della dashboard non prevede una password.
 - Gli avvisi si leggono solo nel terminale del monitor.
 - Il computer su cui gira il monitor non compare nell'elenco.
 - Molti telefoni usano un MAC casuale: in quel caso il produttore non si può trovare e la dashboard mostra "Mac casuale".
